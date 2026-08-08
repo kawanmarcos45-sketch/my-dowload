@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meus Downloads</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f1115;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 35px 20px;
+            text-align: center;
+            background: #151820;
+            border-bottom: 1px solid #292d38;
+        }
+
+        header h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #9da3b0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 25px 15px;
+        }
+
+        .search {
+            width: 100%;
+            padding: 15px 18px;
+            border-radius: 12px;
+            border: 1px solid #303541;
+            background: #191c24;
+            color: white;
+            outline: none;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .search:focus {
+            border-color: #5865f2;
+        }
+
+        .downloads {
+            display: grid;
+            gap: 15px;
+        }
+
+        .card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px;
+            background: #181b22;
+            border: 1px solid #292d38;
+            border-radius: 15px;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: #5865f2;
+        }
+
+        .icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 12px;
+            background: #242936;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 27px;
+            flex-shrink: 0;
+        }
+
+        .info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .info h2 {
+            font-size: 17px;
+            margin-bottom: 6px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .info p {
+            color: #9298a5;
+            font-size: 13px;
+        }
+
+        .download {
+            text-decoration: none;
+            background: #5865f2;
+            color: white;
+            padding: 11px 17px;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .download:hover {
+            background: #4752c4;
+        }
+
+        .empty {
+            display: none;
+            text-align: center;
+            color: #888;
+            padding: 40px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #686e7a;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+
+            .card {
+                padding: 14px;
+            }
+
+            .icon {
+                width: 45px;
+                height: 45px;
+                font-size: 22px;
+            }
+
+            .info h2 {
+                font-size: 15px;
+            }
+
+            .download {
+                padding: 9px 12px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>📦 Meus Downloads</h1>
+    <p>Escolha um arquivo para baixar</p>
+</header>
+
+<div class="container">
+
+    <input
+        type="text"
+        id="search"
+        class="search"
+        placeholder="🔎 Procurar arquivo..."
+    >
+
+    <div class="downloads" id="downloads">
+
+        <!-- ARQUIVO 1 -->
+        <div class="card" data-name="Meu arquivo">
+            <div class="icon">📱</div>
+
+            <div class="info">
+                <h2>Meu aplicativo</h2>
+                <p>APK • 50 MB</p>
+            </div>
+
+            <a
+                class="download"
+                href="arquivos/meu-app.apk"
+                download
+            >
+                ⬇ Baixar
+            </a>
+        </div>
+
+
+        <!-- ARQUIVO 2 -->
+        <div class="card" data-name="Jogo">
+            <div class="icon">🎮</div>
+
+            <div class="info">
+                <h2>Meu jogo</h2>
+                <p>ZIP • 1.2 GB</p>
+            </div>
+
+            <a
+                class="download"
+                href="arquivos/meu-jogo.zip"
+                download
+            >
+                ⬇ Baixar
+            </a>
+        </div>
+
+
+        <!-- ARQUIVO 3 -->
+        <div class="card" data-name="Imagem">
+            <div class="icon">🖼️</div>
+
+            <div class="info">
+                <h2>Pack de imagens</h2>
+                <p>ZIP • 300 MB</p>
+            </div>
+
+            <a
+                class="download"
+                href="arquivos/imagens.zip"
+                download
+            >
+                ⬇ Baixar
+            </a>
+        </div>
+
+    </div>
+
+    <div class="empty" id="empty">
+        Nenhum arquivo encontrado 😕
+    </div>
+
+</div>
+
+<footer>
+    © 2026 • Meus Downloads
+</footer>
+
+
+<script>
+
+    const search = document.getElementById("search");
+    const cards = document.querySelectorAll(".card");
+    const empty = document.getElementById("empty");
+
+    search.addEventListener("input", function () {
+
+        const text = this.value.toLowerCase();
+
+        let found = false;
+
+        cards.forEach(card => {
+
+            const name = card.dataset.name.toLowerCase();
+
+            if (name.includes(text)) {
+                card.style.display = "flex";
+                found = true;
+            } else {
+                card.style.display = "none";
+            }
+
+        });
+
+        empty.style.display = found ? "none" : "block";
+
+    });
+
+</script>
+
+</body>
+</html>
