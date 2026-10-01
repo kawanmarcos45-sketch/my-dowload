@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Downloads</title>
+    <title>Hub Pirata</title>
 
     <style>
         * {
@@ -14,149 +14,248 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
+            font-family: Arial, Helvetica, sans-serif;
             background: #0f1115;
             color: #fff;
             min-height: 100vh;
         }
 
         header {
-            padding: 35px 20px;
-            text-align: center;
             background: #151820;
-            border-bottom: 1px solid #292d38;
+            border-bottom: 1px solid #252936;
+            padding: 18px 6%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
         }
 
-        header h1 {
-            font-size: 30px;
-            margin-bottom: 8px;
-        }
-
-        header p {
-            color: #9da3b0;
-        }
-
-        .container {
-            max-width: 900px;
+        .topbar {
+            max-width: 1200px;
             margin: auto;
-            padding: 25px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
         }
 
-        .search {
-            width: 100%;
-            padding: 15px 18px;
-            border-radius: 12px;
-            border: 1px solid #303541;
-            background: #191c24;
-            color: white;
-            outline: none;
-            font-size: 16px;
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #7c83ff;
+        }
+
+        .status {
+            color: #62e69a;
+            font-size: 12px;
+        }
+
+        main {
+            width: 88%;
+            max-width: 1200px;
+            margin: 35px auto 80px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #171a25, #101219);
+            border: 1px solid #272b38;
+            border-radius: 22px;
+            padding: 35px;
             margin-bottom: 25px;
         }
 
-        .search:focus {
-            border-color: #5865f2;
+        .hero h1 {
+            font-size: clamp(32px, 7vw, 58px);
+            margin-bottom: 12px;
         }
 
-        .downloads {
+        .hero h1 span {
+            color: #7c83ff;
+        }
+
+        .hero p {
+            color: #9297a6;
+            line-height: 1.6;
+            max-width: 650px;
+        }
+
+        .search {
+            margin-top: 25px;
+        }
+
+        .search input {
+            width: 100%;
+            padding: 15px 18px;
+            border-radius: 12px;
+            border: 1px solid #2a2e3a;
+            background: #0c0e13;
+            color: white;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .search input:focus {
+            border-color: #7c83ff;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 5px 0 18px;
+            scrollbar-width: none;
+        }
+
+        .tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab {
+            border: 1px solid #292d39;
+            background: #151820;
+            color: #a4a8b5;
+            padding: 10px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: .2s;
+        }
+
+        .tab:hover,
+        .tab.active {
+            background: #7c83ff;
+            color: white;
+            border-color: #7c83ff;
+        }
+
+        .section-title {
+            margin: 15px 0;
+            font-size: 20px;
+        }
+
+        .grid {
             display: grid;
-            gap: 15px;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 16px;
         }
 
         .card {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            padding: 18px;
-            background: #181b22;
-            border: 1px solid #292d38;
-            border-radius: 15px;
-            transition: 0.2s;
+            background: #151820;
+            border: 1px solid #272b37;
+            border-radius: 17px;
+            overflow: hidden;
+            transition: .2s;
         }
 
         .card:hover {
-            transform: translateY(-2px);
-            border-color: #5865f2;
+            transform: translateY(-4px);
+            border-color: #7c83ff;
         }
 
-        .icon {
-            width: 55px;
-            height: 55px;
-            border-radius: 12px;
-            background: #242936;
+        .preview {
+            height: 145px;
+            background:
+                radial-gradient(circle at 20% 20%, #353b73, transparent 40%),
+                linear-gradient(135deg, #191d29, #0c0e13);
             display: flex;
-            justify-content: center;
             align-items: center;
-            font-size: 27px;
-            flex-shrink: 0;
+            justify-content: center;
+            font-size: 45px;
         }
 
-        .info {
-            flex: 1;
-            min-width: 0;
+        .card-content {
+            padding: 18px;
         }
 
-        .info h2 {
+        .card h3 {
             font-size: 17px;
-            margin-bottom: 6px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+            margin-bottom: 8px;
         }
 
-        .info p {
-            color: #9298a5;
+        .description {
+            color: #858a98;
             font-size: 13px;
+            line-height: 1.5;
+            min-height: 40px;
+        }
+
+        .meta {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin: 13px 0;
+        }
+
+        .tag {
+            background: #202431;
+            color: #9da2b1;
+            border-radius: 7px;
+            padding: 5px 8px;
+            font-size: 11px;
         }
 
         .download {
-            text-decoration: none;
-            background: #5865f2;
-            color: white;
-            padding: 11px 17px;
+            display: block;
+            width: 100%;
+            padding: 11px;
             border-radius: 10px;
+            background: #7c83ff;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            font-size: 14px;
             font-weight: bold;
-            transition: 0.2s;
-            white-space: nowrap;
+            transition: .2s;
         }
 
         .download:hover {
-            background: #4752c4;
+            filter: brightness(1.15);
         }
 
         .empty {
             display: none;
             text-align: center;
-            color: #888;
-            padding: 40px;
+            padding: 50px 20px;
+            color: #777c89;
         }
 
         footer {
+            border-top: 1px solid #252936;
+            padding: 25px;
             text-align: center;
-            padding: 30px;
-            color: #686e7a;
-            font-size: 13px;
+            color: #5f6470;
+            font-size: 12px;
         }
 
         @media (max-width: 600px) {
-
-            .card {
-                padding: 14px;
+            header {
+                padding: 16px 5%;
             }
 
-            .icon {
-                width: 45px;
-                height: 45px;
-                font-size: 22px;
+            main {
+                width: 92%;
+                margin-top: 22px;
             }
 
-            .info h2 {
-                font-size: 15px;
+            .hero {
+                padding: 25px;
+                border-radius: 18px;
             }
 
-            .download {
-                padding: 9px 12px;
-                font-size: 13px;
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .preview {
+                height: 130px;
             }
         }
     </style>
@@ -165,77 +264,275 @@
 <body>
 
 <header>
-    <h1>Downloads</h1>
-    <p>test pra krl</p>
-</header>
-
-
-
-    <div class="downloads" id="downloads">
-
-
-
-
-        <!-- ARQUIVO 1 -->
-        <div class="card" data-name="Jogo">
-            <div class="icon">🎮</div>
-
-            <div class="info">
-                <h2>Hollow Knight : Silksong</h2>
-                <p>APK • 1.85 GB</p>
-            </div>
-
-            <a
-                class="download"
-                href="https://github.com/kawanmarcos45-sketch/my-dowload/releases/download/v1.0/Hollow+Knight_+Silksong_1.2.0_APKPure.apk"
-                download="prod.keys"
-            >
-                ⬇ Baixar
-            </a>
+    <div class="topbar">
+        <div class="logo">
+            Meus <span>Downloads</span>
         </div>
 
+        <div class="status">
+            ● ONLINE
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <section class="hero">
+
+        <h1>
+            Tudo<br>
+            <span>Pirata.</span>
+        </h1>
+
+        <p>
+            APKs, jogos, ROMs, vídeos e outros arquivos
+            reunidos em um só lugar.
+        </p>
+
+        <div class="search">
+            <input
+                type="text"
+                id="search"
+                placeholder="🔎 Procurar arquivo..."
+            >
+        </div>
+
+    </section>
+
+
+    <div class="tabs">
+
+        <button class="tab active" data-category="todos">
+            Tudo
+        </button>
+
+        <button class="tab" data-category="apk">
+            📱 APKs
+        </button>
+
+        <button class="tab" data-category="jogos">
+            🎮 Jogos
+        </button>
 
     </div>
+
+
+    <h2 class="section-title">
+        Arquivos
+    </h2>
+
+
+    <section class="grid" id="fileGrid">
+
+
+        <!-- APK -->
+
+        <article
+            class="card"
+            data-category="apk"
+            data-name="ReVanced Manager"
+        >
+
+            <div class="preview">
+                📱
+            </div>
+
+            <div class="card-content">
+
+                <h3>ReVanced Manager</h3>
+
+                <p class="description">
+                YouTube com anúncio? tu é pirata man
+                (baixa o microG pq sem ele n funciona)
+                </p>
+
+                <div class="meta">
+                    <span class="tag">APK</span>
+                    <span class="tag">Android</span>
+                    <span class="tag">2,4 MB</span>
+                </div>
+
+                <a
+                    class="download"
+                    href="https://github.com/vancedto/vanced.to/releases/download/2026-39/vanced.to_revanced_manager_plus_v3.6.17.apk"
+                    target="_blank"
+                >
+                    ⬇ Baixar
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- JOGO -->
+
+        <article
+            class="card"
+            data-category="jogos"
+            data-name="Katana Zero (Netflix)"
+        >
+
+            <div class="preview">
+                🎮
+            </div>
+
+            <div class="card-content">
+
+                <h3>Katana Zero (Netflix)</h3>
+
+                <p class="description">
+                    Quer katana zero mas não tem netflix? Seja pirtata.
+                </p>
+
+                <div class="meta">
+                    <span class="tag">Jogo</span>
+                    <span class="tag">279</span>
+                </div>
+
+                <a
+                    class="download"
+                    href="https://dl71.apkawards.com/apk/dl8/com.KatanaZero/com.KatanaZero_1.1.10-APK_Award-Mod.apk"
+                    target="_blank"
+                >
+                    ⬇ Baixar
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- ROM -->
+
+        <article
+            class="card"
+            data-category="roms"
+            data-name="n sei oq coloca aq"
+        >
+
+            <div class="preview">
+                
+            </div>
+
+            <div class="card-content">
+
+                <h3> n sei oq coloca aq</h3></h3>
+
+                <p class="description">
+                    sei n ó
+                </p>
+
+                <div class="meta">
+                    <span class="tag">N SEI<section>
+            
+                    </section></span>
+                    <span class="tag">Nose.GB</span>
+                </div>
+
+                <a
+                    class="download"
+                    href="COLOQUE-SEU-LINK-AQUI"
+                    target="_blank"
+                >
+                    ⬇ TBM N SEI
+                </a>
+
+            </div>
+
+        </article>
+
+
+
+
+        </article>
+
+
+    </section>
+
 
     <div class="empty" id="empty">
-        Nenhum arquivo encontrado 😕
+        Nenhum arquivo encontrado.
     </div>
 
-</div>
+</main>
+
 
 <footer>
-    © Não sei • TBM NÃO SEI
+    Meus Downloads •
 </footer>
 
 
 <script>
 
-    const search = document.getElementById("search");
-    const cards = document.querySelectorAll(".card");
-    const empty = document.getElementById("empty");
+const tabs = document.querySelectorAll(".tab");
+const cards = document.querySelectorAll(".card");
+const search = document.getElementById("search");
+const empty = document.getElementById("empty");
 
-    search.addEventListener("input", function () {
+let categoriaAtual = "todos";
 
-        const text = this.value.toLowerCase();
 
-        let found = false;
+function filtrar() {
 
-        cards.forEach(card => {
+    const texto = search.value
+        .toLowerCase()
+        .trim();
 
-            const name = card.dataset.name.toLowerCase();
+    let encontrados = 0;
 
-            if (name.includes(text)) {
-                card.style.display = "flex";
-                found = true;
-            } else {
-                card.style.display = "none";
-            }
+    cards.forEach(card => {
 
-        });
+        const categoria = card.dataset.category;
+        const nome = card.dataset.name.toLowerCase();
 
-        empty.style.display = found ? "none" : "block";
+        const categoriaOK =
+            categoriaAtual === "todos" ||
+            categoria === categoriaAtual;
+
+        const buscaOK =
+            nome.includes(texto);
+
+        if (categoriaOK && buscaOK) {
+
+            card.style.display = "";
+
+            encontrados++;
+
+        } else {
+
+            card.style.display = "none";
+
+        }
 
     });
+
+    empty.style.display =
+        encontrados === 0 ? "block" : "none";
+}
+
+
+tabs.forEach(tab => {
+
+    tab.addEventListener("click", () => {
+
+        tabs.forEach(t =>
+            t.classList.remove("active")
+        );
+
+        tab.classList.add("active");
+
+        categoriaAtual =
+            tab.dataset.category;
+
+        filtrar();
+
+    });
+
+});
+
+
+search.addEventListener("input", filtrar);
 
 </script>
 
